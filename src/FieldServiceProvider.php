@@ -16,10 +16,27 @@ class FieldServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+
         Nova::serving(function (ServingNova $event) {
             Nova::script('select-category-attr-vals', __DIR__.'/../dist/js/field.js');
             Nova::style('select-category-attr-vals', __DIR__.'/../dist/css/field.css');
         });
+        // Routes
+        $this->app->booted(function () {
+            $this->routes();
+        });
+    }
+
+    protected function routes()
+    {
+        if ($this->app->routesAreCached()) {
+            return;
+        }
+
+        Route::middleware(['nova'])
+            ->namespace('Concept24\SelectCategoryAttrVals\Http\Controllers')
+            ->prefix('concept24/select-category-attr-vals')
+            ->group(__DIR__.'/routes/api.php');
     }
 
     /**
@@ -29,9 +46,6 @@ class FieldServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        Route::middleware(['nova'])
-            ->namespace('Concept24\SelectCategoryAttrVals\Http\Controllers')
-            ->prefix('concept24/select-category-attr-vals')
-            ->group(__DIR__.'/routes/api.php');
+       //
     }
 }

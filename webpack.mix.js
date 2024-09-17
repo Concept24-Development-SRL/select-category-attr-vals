@@ -1,12 +1,9 @@
 let mix = require('laravel-mix')
 
-mix
-  .setPublicPath('dist')
-  .js('resources/js/field.js', 'js')
-  .vue({ version: 2 })
-  .sass('resources/sass/field.scss', 'css')
-  .webpackConfig({
-    externals: {
-      Vue: 'vue',
-    },
-  })
+require('./nova.mix')
+
+mix.setPublicPath('dist')
+    .js('resources/js/field.js', 'js')
+    .vue({ version: 3 })
+    .css('resources/css/field.css', 'css')
+    .nova('concept24/select-category-attr-vals')
