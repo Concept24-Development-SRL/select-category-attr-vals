@@ -33,7 +33,7 @@ class FieldServiceProvider extends ServiceProvider
             return;
         }
 
-        Route::middleware(['nova'])
+        Route::middleware(['nova:api'])
             ->namespace('Concept24\SelectCategoryAttrVals\Http\Controllers')
             ->prefix('concept24/select-category-attr-vals')
             ->group(__DIR__.'/routes/api.php');
@@ -46,6 +46,6 @@ class FieldServiceProvider extends ServiceProvider
      */
     public function register()
     {
-       //
+        //
     }
 }
