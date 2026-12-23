@@ -21,6 +21,8 @@ class SelectCategoryAttrVals extends Field
         /** @phpstan-ignore-next-line */
         return with(app(NovaRequest::class), function ($request) {
             $value = $this->isValidNullValue($this->value) ? null : $this->value;
+            // Nova 4: numele panoului; Nova 5: obiectul Panel
+            $panel = is_object($this->panel) ? $this->panel->name : $this->panel;
 
             return array_merge([
                 'attribute'       => $this->attribute,
@@ -33,10 +35,10 @@ class SelectCategoryAttrVals extends Field
                 'inline'          => $this->inline,
                 'name'            => $this->name,
                 'nullable'        => $this->nullable,
-                'panel'           => $this->panel?->name,
+                'panel'           => $panel,
                 'placeholder'     => $this->placeholder,
                 'prefixComponent' => true,
-                'writable'        => $this->isWritable($request),
+                'writable'        => method_exists($this, 'isWritable') ? $this->isWritable($request) : ! $this->isReadonly($request),
                 'readonly'        => $this->isReadonly($request),
                 'required'        => $this->isRequired($request),
                 'sortable'        => $this->sortable,
@@ -46,7 +48,7 @@ class SelectCategoryAttrVals extends Field
                 'uniqueKey'       => sprintf(
                     '%s-%s-%s',
                     $this->attribute,
-                    Str::slug($this->panel?->name ?? 'default'),
+                    Str::slug($panel ?? 'default'),
                     $this->component()
                 ),
                 'usesCustomizedDisplay' => $this->usesCustomizedDisplay,
@@ -64,7 +66,7 @@ class SelectCategoryAttrVals extends Field
      *
      * @return mixed
      */
-    protected function fillAttributeFromRequest(NovaRequest $request, string $requestAttribute, object $model, string $attribute): void
+    protected function fillAttributeFromRequest(NovaRequest $request, $requestAttribute, $model, $attribute): void
     {
 
         if ($request->exists($requestAttribute)) {
